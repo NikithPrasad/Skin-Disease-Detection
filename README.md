@@ -3,8 +3,15 @@
 A calm, simple local website that helps people understand a skin concern. Upload an ordinary photo of
 skin, nails or scalp and an **EfficientNet-B0** model gives an AI-based indication of which of
 **23 groups of common skin, hair and nail conditions** (or healthy skin) it most closely matches,
-explained in plain language with practical next steps. Runs on any laptop with no GPU, no internet
-and no API key; with a Gemini API key it also gets a second opinion from Google Gemini.
+explained in plain language with practical next steps.
+
+> **Educational / Research Use Only — Not Medical Advice.** This model can be wrong and cannot diagnose a skin concern. Talk with a qualified healthcare professional about symptoms or changes that worry you.
+>
+> **Held-out test performance:** Top-1 accuracy **65.0%** · Top-3 accuracy **79.3%** · Macro AUC **0.937**.
+>
+> Runs on a laptop with no GPU, internet connection, or API key. With a Gemini API key, it can also get an optional second opinion from Google Gemini.
+
+![Demo screenshot](assets/demo.png)
 
 **This is an awareness tool, not a medical diagnosis.** It never tells anyone they have a disease, and it
 never decides for them whether to see a doctor.
@@ -156,11 +163,11 @@ chosen by validation score). Dataset: 24,792 training / 5,310 validation / 5,308
 
 | | Test set |
 |---|---|
-| Accuracy (closest group is right) | 65% |
-| Right group among the top 3 answers | 79% |
+| Accuracy / Top-1 (closest group is right) | 65.0% |
+| Right group among the top 3 answers / Top-3 accuracy | 79.3% |
 | Macro F1 (every group counts equally) | 0.631 |
 | Balanced accuracy | 0.647 |
-| Macro ROC-AUC | 0.937 |
+| Macro ROC-AUC / Macro AUC | 0.937 |
 | Skin conditions wrongly called healthy skin | 0.3% |
 | Healthy skin wrongly given a condition | 0.8% |
 
